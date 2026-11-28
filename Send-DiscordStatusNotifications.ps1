@@ -75,6 +75,7 @@ $Parameters       = @{
   Uri             = 'https://status.pcgamingwiki.com/history.atom'
   UseBasicParsing = $true
   Method          = 'GET'
+  TimeoutSec      = 30
 }
 
 # Discord
@@ -139,7 +140,7 @@ try
 
     if ($HookUrl -and (-not [string]::IsNullOrWhiteSpace($Body.content)))
     {
-      $Output = Invoke-RestMethod -Method POST -ContentType 'application/json;charset=utf-8' -Body ($Body | ConvertTo-Json) -Uri $HookUrl
+      $Output = Invoke-RestMethod -Method POST -ContentType 'application/json;charset=utf-8' -Body ($Body | ConvertTo-Json) -Uri $HookUrl -TimeoutSec 30
       $Output
     }
   } else {
